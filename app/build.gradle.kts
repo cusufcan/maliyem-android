@@ -32,8 +32,8 @@ android {
         // java.time (LocalDate) desugaring'siz çalışsın diye 26 (ADR-0005).
         minSdk = 26
         targetSdk = 37
-        // Play'deki 1.1.0 sürümünün kodu 17; her yüklemede artar.
-        versionCode = 18
+        // Play'de 18'e kadar kullanıldı (1.1.0 = 17); her yüklemede artar.
+        versionCode = 19
         versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -67,6 +67,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // ML Kit OCR yerel kod getirir; semboller AAB'ye girsin, Play uyarı vermesin (NDK gerekir).
+            ndk { debugSymbolLevel = "SYMBOL_TABLE" }
             signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
